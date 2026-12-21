@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0e13">
+    <title>CF Pulse | Codeforces Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <a href="#" class="brand">
+            <span class="brand-icon">CF</span>
+            <span>CF <strong>Pulse</strong></span>
+        </a>
+
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#activity">Activity</a>
+            <a href="#analytics">Analytics</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="changeUserBtn"
+                    class="refresh-btn"
+                    onclick="changeUser()"
+                    hidden>
+                Change User
+            </button>
+
+            <button id="refreshBtn"
+                    class="refresh-btn"
+                    onclick="refreshDashboard()"
+                    hidden>
+                <span>↻</span> Refresh
+            </button>
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- USER HANDLE INPUT -->
+
+        <section class="user-picker panel" id="userPicker">
+
+            <p class="eyebrow">WELCOME TO CF PULSE</p>
+
+            <h2>Track your Codeforces journey.</h2>
+
+            <p class="section-subtitle">
+                Enter your Codeforces handle to view your personal progress.
+            </p>
+
+            <div class="handle-input">
+
+                <input
+                    type="text"
+                    id="handleInput"
+                    placeholder="Enter Codeforces handle"
+                    autocomplete="off"
+                >
+
+                <button id="loadUserBtn" onclick="loadUser()">
+                    View Dashboard →
+                </button>
+
+            </div>
+
+            <p id="handleMessage"></p>
+
+        </section>
+
+
+        <!-- DASHBOARD CONTENT -->
+
+        <div id="dashboardContent" hidden>
+
+            <section class="welcome" id="overview">
+
+                <div>
+                    <p class="eyebrow">
+                        YOUR COMPETITIVE PROGRAMMING JOURNEY
+                    </p>
+
+                    <h1>Code. Compete. <span>Improve.</span></h1>
+
+                    <p class="welcome-subtitle">
+                        Every problem solved is progress. Keep pushing your limits.
+                    </p>
+                </div>
+
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    <span id="apiStatus">Connecting to Codeforces</span>
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE -->
+
+            <section class="profile-card">
+
+                <div class="profile-info">
+
+                    <div class="avatar">CF</div>
+
+                    <div>
+                        <p class="eyebrow">CODEFORCES PROFILE</p>
+
+                        <h2 id="username">Loading...</h2>
+
+                        <p id="rank" class="rank-text">
+                            Fetching rank...
+                        </p>
+                    </div>
+
+                </div>
+
+                <a href="#"
+                   id="profileLink"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="profile-link">
+                    View Profile ↗
+                </a>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Current Rating</span>
+                        <span class="stat-icon">◈</span>
+                    </div>
+
+                    <h2 id="rating">--</h2>
+
+                    <p>Your current Codeforces rating</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Maximum Rating</span>
+                        <span class="stat-icon">↗</span>
+                    </div>
+
+                    <h2 id="maxRating">--</h2>
+
+                    <p>Your personal best rating</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Problems Solved</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+
+                    <h2 id="solved">--</h2>
+
+                    <p>Unique accepted problems</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- DAILY ACTIVITY -->
+
+            <section class="panel activity-panel" id="activity">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">CONSISTENCY</p>
+
+                        <h2>Daily Activity</h2>
+
+                        <p class="section-subtitle">
+                            Your accepted submissions over the last year
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="progress-container">
+                    <div id="dailyProgress">
+                        Loading activity...
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- RATING ANALYTICS -->
+
+            <section class="dashboard-grid" id="analytics">
+
+                <div class="panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">DIFFICULTY BREAKDOWN</p>
+
+                            <h2>Rating Distribution</h2>
+
+                            <p class="section-subtitle">
+                                Problems solved at each difficulty level
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="ratingGraph">
+                        Loading statistics...
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">YOUR JOURNEY</p>
+
+                            <h2>Rating Progression</h2>
+
+                            <p class="section-subtitle">
+                                Solved problems across rating ranges
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="ratingProgress">
+                        Loading progression...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TOPICS AND SUBMISSIONS -->
+
+            <section class="dashboard-grid">
+
+                <div class="panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">KNOW YOUR STRENGTHS</p>
+
+                            <h2>Topic Statistics</h2>
+
+                            <p class="section-subtitle">
+                                Explore problems by topic
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="topicStats">
+                        Loading topics...
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">LATEST ACTIVITY</p>
+
+                            <h2>Recent Submissions</h2>
+
+                            <p class="section-subtitle">
+                                Your latest unique attempted problems
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="submissions">
+                        Loading submissions...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer>
+
+                <p>CF <strong>Pulse</strong></p>
+
+                <span>
+                    Built to track progress, one problem at a time.
+                </span>
+
+                <span id="lastUpdated">
+                    Not updated yet
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
